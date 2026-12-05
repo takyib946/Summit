@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maynard — Explore. Dream. Discover.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--amber:#F4BA3B;--ink:#0b0d10;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.28);color-scheme:dark}
+html,body{height:100%;margin:0;background:var(--ink)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;overflow-x:hidden}
+.display{font-family:'Outfit',system-ui,sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.fallback{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 90% at 70% 20%,#3a4a5c,#12171d 70%)}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,7,10,.78) 0%,rgba(5,7,10,.35) 55%,rgba(5,7,10,.1) 100%),
+  linear-gradient(180deg,rgba(5,7,10,.55) 0%,transparent 28%,transparent 62%,rgba(5,7,10,.75) 100%)}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.nav-link{position:relative;padding:.4rem 0;font-size:.95rem;font-weight:500;color:rgba(255,255,255,.78);transition:color .25s}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--amber);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-link:hover,.nav-link.active{color:#fff}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.glow{text-shadow:0 0 38px rgba(244,186,59,.45),0 0 90px rgba(244,186,59,.2)}
+.btn-primary{background:var(--amber);color:#14110a;transition:transform .25s,box-shadow .25s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -6px rgba(244,186,59,.6)}
+.btn-primary:hover .arr{transform:translate(2px,-2px)}
+.arr{transition:transform .25s}
+.play{position:relative}
+.play::before{content:"";position:absolute;inset:-6px;border-radius:9999px;border:1px solid var(--line);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.bob{animation:bob 1.8s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.drawer{transform:translateX(100%);transition:transform .4s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.modal{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.modal .frame{transform:scale(.94);transition:transform .35s}
+.modal.open .frame{transform:none}
+.social{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;transition:background .25s,color .25s,transform .25s}
+.social:hover{background:var(--amber);color:#14110a;transform:translateY(-3px)}
+.ico{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.f{fill:currentColor;stroke:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5V7c0-.8.4-1.2 1.3-1.2H17V3h-2.6C11.8 3 10.5 4.600 10.500 6.800v1.700H8V11.500h2.500V21H14v-9.500h2.700L17 8.500z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+</svg>
+
+<section class="hero" id="home">
+  <div class="fallback"></div>
+  <video id="bg" class="bg-video" autoplay loop muted playsinline preload="auto"
+    src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/summit-hero-1.mp4"></video>
+  <div class="vignette"></div>
+
+  <!-- Header -->
+  <header class="relative z-20 mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
+    <a href="#home" class="flex items-center gap-2.5" aria-label="Maynard home">
+      <svg viewBox="0 0 40 32" class="h-7 w-9 sm:h-8 sm:w-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 29 15 6l7 12 4-6 12 17z"/><path d="M11 13l4 3 3-3" stroke="#F4BA3B"/>
+      </svg>
+      <span class="display text-xl font-extrabold uppercase tracking-[0.16em] text-white sm:text-2xl">SUMMIT</span>
+    </a>
+
+    <nav class="hidden items-center gap-9 lg:flex" aria-label="Primary">
+      <a href="#home" class="nav-link active" aria-current="page">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#stories" class="nav-link">Stories</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="glass group hidden items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition hover:bg-white hover:text-black sm:inline-flex">
+        Let’s Talk <svg class="ico arr group-hover:translate-x-0.5"><use href="#i-arrow"/></svg>
+      </a>
+      <button id="menuBtn" class="glass grid h-11 w-11 place-items-center rounded-full text-xl lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero content -->
+  <main class="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-center px-5 pb-28 pt-6 sm:px-8 lg:px-12">
+    <div class="max-w-3xl">
+      <h1 class="display rise text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl md:text-[5.5rem] lg:text-[6.5rem] xl:text-[7.2rem]" style="animation-delay:.1s">
+        Explore.<br />
+        Dream.<br />
+        <span class="glow text-[#F4BA3B]">Discover.</span>
+      </h1>
+      <p class="rise mt-6 max-w-md text-base leading-relaxed text-white/80 sm:mt-8 sm:text-lg" style="animation-delay:.3s">
+        We inspire journeys that awaken curiosity and create unforgettable experiences.
+      </p>
+      <div class="rise mt-9 flex flex-wrap items-center gap-x-8 gap-y-5" style="animation-delay:.5s">
+        <a href="#services" class="btn-primary display inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-bold">
+          Start Your Journey <svg class="ico arr text-lg"><use href="#i-arrow"/></svg>
+        </a>
+        <button id="openVideo" class="group flex items-center gap-3.5 text-sm font-semibold sm:text-base" aria-haspopup="dialog">
+          <span class="play glass grid h-14 w-14 place-items-center rounded-full transition group-hover:bg-white group-hover:text-black">
+            <svg class="ico f text-lg"><use href="#i-play"/></svg>
+          </span>
+          Watch Video
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom bar -->
+  <div class="absolute inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[1400px] items-end justify-between px-5 pb-6 sm:px-8 sm:pb-8 lg:px-12" style="padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
+    <a href="#about" class="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/80">
+      <span class="hidden h-14 w-px bg-gradient-to-b from-transparent via-white/60 to-white sm:block"></span>
+      <span>Scroll Down</span>
+      <svg class="ico bob text-base"><use href="#i-down"/></svg>
+    </a>
+    <div class="flex items-center gap-2.5">
+      <button id="soundBtn" class="glass social" aria-label="Unmute background video" aria-pressed="false">
+        <svg class="ico"><use id="soundIco" href="#i-mute"/></svg>
+      </button>
+      <span class="mx-1 hidden h-6 w-px bg-white/25 sm:block"></span>
+      <a href="#" class="glass social" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+      <a href="#" class="glass social" aria-label="Facebook"><svg class="ico f"><use href="#i-fb"/></svg></a>
+      <a href="#" class="glass social" aria-label="Twitter X"><svg class="ico"><use href="#i-x"/></svg></a>
+      <a href="#" class="glass social" aria-label="Website"><svg class="ico"><use href="#i-globe"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile drawer -->
+<aside id="drawer" class="drawer fixed inset-0 z-50 flex flex-col bg-black/60 px-6 py-6 backdrop-blur-2xl" aria-label="Mobile menu" aria-hidden="true">
+  <div class="flex items-center justify-between">
+    <span class="display text-xl font-extrabold uppercase tracking-[0.16em]">SUMMIT</span>
+    <button id="closeMenu" class="glass grid h-11 w-11 place-items-center rounded-full text-xl" aria-label="Close menu"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="display mt-14 flex flex-1 flex-col gap-2 text-4xl font-bold" aria-label="Mobile">
+    <a href="#home" class="m-link border-b border-white/10 py-4 text-[#F4BA3B]">Home</a>
+    <a href="#about" class="m-link border-b border-white/10 py-4">About</a>
+    <a href="#services" class="m-link border-b border-white/10 py-4">Services</a>
+    <a href="#stories" class="m-link border-b border-white/10 py-4">Stories</a>
+    <a href="#contact" class="m-link border-b border-white/10 py-4">Contact</a>
+  </nav>
+  <a href="#contact" class="m-link btn-primary display mb-4 inline-flex items-center justify-center gap-2 rounded-full py-4 font-bold">
+    Let’s Talk <svg class="ico"><use href="#i-arrow"/></svg>
+  </a>
+</aside>
+
+<!-- Video modal -->
+<div id="modal" class="modal fixed inset-0 z-[60] grid place-items-center bg-black/75 p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Showreel video" aria-hidden="true">
+  <div class="frame relative w-full max-w-5xl">
+    <button id="closeVideo" class="glass absolute -top-14 right-0 grid h-11 w-11 place-items-center rounded-full text-xl" aria-label="Close video"><svg class="ico"><use href="#i-close"/></svg></button>
+    <div class="aspect-video overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/15">
+      <video id="reel" class="h-full w-full" controls playsinline preload="none"
+        src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/summit-hero-1.mp4"></video>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var drawer=$('drawer'),menuBtn=$('menuBtn'),modal=$('modal'),reel=$('reel'),bg=$('bg');
+  var lock=function(on){document.body.style.overflow=on?'hidden':''};
+
+  function setMenu(open){
+    drawer.classList.toggle('open',open);
+    drawer.setAttribute('aria-hidden',!open);
+    menuBtn.setAttribute('aria-expanded',open);
+    lock(open);
+    if(open)$('closeMenu').focus();else menuBtn.focus({preventScroll:true});
+  }
+  menuBtn.addEventListener('click',function(){setMenu(true)});
+  $('closeMenu').addEventListener('click',function(){setMenu(false)});
+  document.querySelectorAll('.m-link').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+
+  function setModal(open){
+    modal.classList.toggle('open',open);
+    modal.setAttribute('aria-hidden',!open);
+    lock(open);
+    if(open){bg.pause();reel.currentTime=0;reel.muted=false;reel.play().catch(function(){});$('closeVideo').focus();}
+    else{reel.pause();bg.play().catch(function(){});$('openVideo').focus({preventScroll:true});}
+  }
+  $('openVideo').addEventListener('click',function(){setModal(true)});
+  $('closeVideo').addEventListener('click',function(){setModal(false)});
+  modal.addEventListener('click',function(e){if(e.target===modal)setModal(false)});
+
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(modal.classList.contains('open'))setModal(false);
+    else if(drawer.classList.contains('open'))setMenu(false);
+  });
+  window.addEventListener('resize',function(){if(innerWidth>=1024&&drawer.classList.contains('open'))setMenu(false)});
+
+  var soundBtn=$('soundBtn'),ico=$('soundIco');
+  soundBtn.addEventListener('click',function(){
+    bg.muted=!bg.muted;
+    if(!bg.muted)bg.play().catch(function(){});
+    ico.setAttribute('href',bg.muted?'#i-mute':'#i-vol');
+    soundBtn.setAttribute('aria-pressed',!bg.muted);
+    soundBtn.setAttribute('aria-label',bg.muted?'Unmute background video':'Mute background video');
+  });
+
+  document.querySelectorAll('.nav-link').forEach(function(l){
+    l.addEventListener('click',function(){
+      document.querySelectorAll('.nav-link').forEach(function(x){x.classList.remove('active')});
+      l.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
